@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vetin-cache-v66';
+const CACHE_NAME = 'vetin-cache-v67';
 const ASSETS = [
   './',
   './index.html',
@@ -45,11 +45,13 @@ const ASSETS = [
   './icon-512.png'
 ];
 
-// Install: çekirdek varlıkları önbelleğe al, yeni SW'yi bekletmeden etkinleştir
+// Install: çekirdek varlıkları önbelleğe al, yeni SW'yi bekletmeden etkinleştir.
+// Dosyalar tarayıcının HTTP önbelleği atlanarak sunucudan alınır (cache: 'reload'); yoksa sunucu
+// önbellek başlığı gönderdiğinde yeni önbellek eski dosyalarla dolabiliyordu.
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(ASSETS))
+      .then((cache) => cache.addAll(ASSETS.map((url) => new Request(url, { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   );
 });
@@ -66,23 +68,40 @@ self.addEventListener('activate', (event) => {
 });
 
 // Fetch stratejisi:
-// - HTML (gezinme istekleri): önce ağ — güncellemeler CACHE_NAME artırmadan ulaşır;
-//   çevrimdışıyken önbellekteki kopyaya düşer.
-// - Diğer istekler: önce önbellek; yoksa ağdan al ve başarılı GET yanıtlarını
-//   çalışma zamanında önbelleğe ekle.
+// - Uygulama kodu (gezinme, .html, .js, .css, .json, manifest): ÖNCE AĞ. Sunucudaki güncel dosya her
+//   zaman gelir (HTTP önbelleği yeniden doğrulanır: cache 'no-cache'); FTP ile yüklenen bir güncelleme
+//   normal yenilemede görünür, CACHE_NAME artırılmasa bile. Çevrimdışıyken önbellekteki kopya kullanılır.
+// - Diğerleri (vendor/ kitaplıkları, yazı tipleri, görseller): önce önbellek; yoksa ağdan alınıp
+//   önbelleğe eklenir. Bunlar seyrek değişir ve büyüktür.
+const NETWORK_FIRST = /\.(?:html|js|css|json|webmanifest)$/i;
+
+function isAppCode(request, url) {
+  if (request.mode === 'navigate') return true;
+  if (url.origin !== self.location.origin) return false;
+  if (url.pathname.includes('/vendor/')) return false;
+  return NETWORK_FIRST.test(url.pathname) || url.pathname.endsWith('/');
+}
+
+function putInCache(key, response) {
+  if (response && response.ok && (response.type === 'basic' || response.type === 'cors')) {
+    const copy = response.clone();
+    caches.open(CACHE_NAME).then((cache) => cache.put(key, copy));
+  }
+  return response;
+}
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
+  const url = new URL(request.url);
 
-  if (request.mode === 'navigate') {
+  if (isAppCode(request, url)) {
+    // Gezinme istekleri tek anahtarda (index.html) tutulur: çevrimdışı açılış için
+    const key = request.mode === 'navigate' ? './index.html' : request;
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
-          return response;
-        })
-        .catch(() => caches.match('./index.html'))
+      fetch(request, { cache: 'no-cache' })
+        .then((response) => putInCache(key, response))
+        .catch(() => caches.match(key).then((cached) => cached || Response.error()))
     );
     return;
   }
@@ -91,13 +110,7 @@ self.addEventListener('fetch', (event) => {
     caches.match(request).then((cached) => {
       if (cached) return cached;
       return fetch(request)
-        .then((response) => {
-          if (response.ok && (response.type === 'basic' || response.type === 'cors')) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
+        .then((response) => putInCache(request, response))
         .catch(() => Response.error());
     })
   );
