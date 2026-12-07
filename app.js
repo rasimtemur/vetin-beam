@@ -44,23 +44,87 @@ function getEventPosition(evt) {
     return { clientX: pos.clientX, clientY: pos.clientY };
 }
 
-function getSnappedMousePos(evt) {
-    const rect = canvas.getBoundingClientRect();
-    const pos = getEventPosition(evt); // Güncellenmiş yardımcı fonksiyonu kullan
-    const gridSize = getGridSize();
-    const x = pos.clientX - rect.left;
-    const y = pos.clientY - rect.top;
-    const snappedX = Math.round(x / gridSize) * gridSize;
-    const snappedY = Math.round(y / gridSize) * gridSize;
-    return { x: snappedX, y: snappedY };
+// --- Görünüm: yakınlaştırma ve kaydırma (yalnız Yapısal Model tuvali) ---
+// Model "dünya" koordinatlarında (tuvalin %100 görünümdeki CSS pikselleri) tutulur ve çizilir;
+// görünüm yalnız ekrana dönüşümdür: ekran = dünya · s + (tx, ty). Model verisi, ızgaraya
+// yaslama, metre dönüşümü ve SCD/diyagram hizası dünya koordinatlarında kalır. %100 görünümde
+// (s = 1, tx = ty = 0) diyagramlar ve SCD kirişle tam hizalıdır.
+const VIEW_MIN_SCALE = 0.2, VIEW_MAX_SCALE = 5;
+const view = { s: 1, tx: 0, ty: 0 };
+
+function screenToWorld(x, y) { return { x: (x - view.tx) / view.s, y: (y - view.ty) / view.s }; }
+function worldToScreenX(x) { return x * view.s + view.tx; }
+function isViewIdentity() { return view.s === 1 && view.tx === 0 && view.ty === 0; }
+
+function setView(s, tx, ty) {
+    view.s = Math.min(VIEW_MAX_SCALE, Math.max(VIEW_MIN_SCALE, s));
+    view.tx = tx; view.ty = ty;
+    // %100'e çok yakın görünüm tam %100'e yuvarlanır (diyagram hizası bozulmasın)
+    if (Math.abs(view.s - 1) < 1e-3 && Math.abs(view.tx) < 0.5 && Math.abs(view.ty) < 0.5) { view.s = 1; view.tx = 0; view.ty = 0; }
+    if (typeof updateZoomIndicator === 'function') updateZoomIndicator();
 }
 
+function resetView() { setView(1, 0, 0); }
+
+// Ekrandaki (sx, sy) noktası yerinde kalacak şekilde ölçeği factor kadar değiştirir
+function zoomViewAt(sx, sy, factor) {
+    const s = Math.min(VIEW_MAX_SCALE, Math.max(VIEW_MIN_SCALE, view.s * factor));
+    const k = s / view.s;
+    setView(s, sx - (sx - view.tx) * k, sy - (sy - view.ty) * k);
+}
+
+function panViewBy(dx, dy) { setView(view.s, view.tx + dx, view.ty + dy); }
+
+// Modelin dünya koordinatlarındaki sınır kutusu (kiriş, yükler, etiketler ve ölçü çizgisi dahil, yaklaşık)
+function getModelBounds() {
+    if (!beam) return null;
+    const gridSize = getGridSize(), pixelsPerKN = gridSize / getKNPerGrid();
+    const beamTopY = beam.startY - gridSize / 2;
+    let up = 40, down = 0;        // kirişin üstüne / altına uzanan yayılı yük yüksekliği
+    const add = (mag) => { const h = Math.abs(mag) * pixelsPerKN; if (mag < 0) up = Math.max(up, h); else down = Math.max(down, h); };
+    distributedLoads.forEach(l => add(l.magnitude));
+    trapezoidalLoads.forEach(l => { add(l.startMagnitude); add(l.endMagnitude); });
+    let top = beamTopY - up - 30;
+    const beamBottomLineY = Math.round((beam.startY + gridSize / 2) / gridSize) * gridSize;
+    let bottom = Math.max(beamBottomLineY + 3 * gridSize + 40, beamTopY + down + 30);
+    if (typeof getConcentratedLoadArrow === 'function') {
+        concentratedLoads.forEach(l => {
+            const a = getConcentratedLoadArrow(l, gridSize);
+            top = Math.min(top, a.startY - 25, a.endY - 25);
+            bottom = Math.max(bottom, a.startY + 25, a.endY + 25);
+        });
+    }
+    return { left: beam.startX - 70, right: beam.endX + 70, top, bottom };
+}
+
+// "Ekrana Sığdır ve Ortala": model yatayda ortalanır (ızgaraya yaslı) ve tamamı görünecek ölçek
+// seçilir. Model tuvale sığıyorsa görünüm %100 olur: SCD ve diyagramlar kirişle hizalıdır.
+// Sığmıyorsa ölçek küçültülür ve model tuvalin ortasına alınır.
+function fitViewToModel() {
+    if (!beam) { resetView(); return; }
+    centerDrawing();
+    resetView();
+    redrawCanvas();               // beam.startY tuval yüksekliğine göre güncellenir
+    const b = getModelBounds();
+    const W = canvas.clientWidth, H = canvas.clientHeight;
+    if (!b || !W || !H) return;
+    const s = Math.min(1, W / (b.right - b.left), H / (b.bottom - b.top));
+    if (s >= 1 && b.top >= 0 && b.bottom <= H) return;
+    const cx = (b.left + b.right) / 2, cy = (b.top + b.bottom) / 2;
+    setView(s, W / 2 - s * cx, H / 2 - s * cy);
+}
+
+function getSnappedMousePos(evt) {
+    const p = getRawMousePos(evt);
+    const gridSize = getGridSize();
+    return { x: Math.round(p.x / gridSize) * gridSize, y: Math.round(p.y / gridSize) * gridSize };
+}
+
+// Olayın tuval üzerindeki konumu, DÜNYA koordinatlarında (görünüm dönüşümünün tersi)
 function getRawMousePos(evt) {
     const rect = canvas.getBoundingClientRect();
-    const pos = getEventPosition(evt); // Güncellenmiş yardımcı fonksiyonu kullan
-    const x = pos.clientX - rect.left;
-    const y = pos.clientY - rect.top;
-    return { x, y };
+    const pos = getEventPosition(evt);
+    return screenToWorld(pos.clientX - rect.left, pos.clientY - rect.top);
 }
 
 // --- Kiriş sınırları ---
@@ -137,6 +201,9 @@ function redrawCanvas(options = {}) {
     ctx.restore();
 
     ctx.scale(devicePixelRatio, devicePixelRatio);
+    // Görünüm dönüşümü (yakınlaştırma / kaydırma); bundan sonraki her şey dünya koordinatlarında çizilir
+    ctx.translate(view.tx, view.ty);
+    ctx.scale(view.s, view.s);
     
     if (beam) {
         const gridSize = getGridSize();
@@ -155,7 +222,9 @@ function redrawCanvas(options = {}) {
     const cssHeight = canvas.clientHeight;
     
     if (finalOptions.drawGrid) {
-        drawGrid(ctx, cssWidth, cssHeight);
+        // Izgara görünen dünya bölgesini kaplar; çizgi kalınlığı ekranda sabit kalır
+        const tl = screenToWorld(0, 0), br = screenToWorld(cssWidth, cssHeight);
+        drawGrid(ctx, br.x, br.y, tl.x, tl.y, 0.5 / view.s);
     }
     
     if (beam) {

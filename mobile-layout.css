@@ -248,3 +248,7 @@
 @media (max-width: 800px) {
     .fluent-theme #tool-cursor { min-width: 0; }
 }
+
+/* Yakınlaştırma düğmeleri dokunmatik ekranda biraz büyük */
+.zoom-controls { right: 5px; bottom: 5px; }
+.fluent-theme .zoom-controls .canvas-overlay-btn { width: 40px; height: 40px; }

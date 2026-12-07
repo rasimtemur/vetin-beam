@@ -51,6 +51,11 @@ document.addEventListener('DOMContentLoaded', () => {
         initializeCutMethod();
     }
 
+    // 4.1.1 Model tuvalinde yakınlaştırma / kaydırma (canvas-view.js) — yakalama evresindeki dinleyiciler
+    if (typeof initializeCanvasView === 'function') {
+        initializeCanvasView();
+    }
+
     // 4.2 Tam ekranda modelin altındaki çizimlerin seçimi (fullscreen-panels.js)
     if (typeof initializeFullscreenPanels === 'function') {
         initializeFullscreenPanels();

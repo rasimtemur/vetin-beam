@@ -1330,3 +1330,13 @@ body.dark-mode .practice-fb { color: #f5a3a3; }
 
 /* ÇÖZÜMLÜ ÖRNEK YAYINDA DEĞİL: menü öğesi gizli. Yayına alırken bu kuralı silin (bkz. .claude/YAYIN-NOTLARI.md) */
 #menu-latex { display: none !important; }
+
+/* Model tuvali: yakınlaştırma düğmeleri (sağ alt) ve kaydırma imleçleri (canvas-view.js) */
+.zoom-controls { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 4px; z-index: 10; }
+.fluent-theme .zoom-controls .canvas-overlay-btn { width: 36px; padding: 6px; }
+.fluent-theme .zoom-controls #zoom-level-btn { width: auto; min-width: 54px; padding: 0 8px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.fluent-theme .zoom-controls .canvas-overlay-btn svg { width: 20px; height: 20px; }
+#canvas-wrapper.view-zoomed #zoom-level-btn { color: var(--fluent-accent-fill-rest); }
+#drawingCanvas.view-pan-ready { cursor: grab !important; }
+#drawingCanvas.view-panning { cursor: grabbing !important; }
+body.practice-mode .zoom-controls { display: flex; }

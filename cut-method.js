@@ -93,7 +93,9 @@ function grayOutRightOf(context, canvasEl, cssX, dpr = window.devicePixelRatio |
     context.restore();
 }
 
-function drawCutLine(context, x, height) {
+// worldX: kesimin model (dünya) koordinatı; yakınlaştırılmış model görünümünde x ekran koordinatıdır,
+// etiketteki uzaklık worldX'ten hesaplanır
+function drawCutLine(context, x, height, worldX = x) {
     const { toMeters } = getConversionFunctions();
     context.save();
     context.strokeStyle = CUT_COLOR;
@@ -116,7 +118,7 @@ function drawCutLine(context, x, height) {
         context.fill();
     });
 
-    drawCutLabel(context, `x = ${toMeters(x).toFixed(2)} m`, x + 10, 14, 'left');
+    drawCutLabel(context, `x = ${toMeters(worldX).toFixed(2)} m`, x + 10, 14, 'left');
     context.restore();
 }
 
@@ -294,8 +296,15 @@ function drawCutDistanceArrow(context, cutX, y_beam) {
 function drawCutOverlayOnModel(context) {
     if (!cutModeActive || !beam) return;
     const cutX = getCutPixelX();
-    if (cutIntersectsBeam(cutX)) grayOutRightOf(context, canvas, cutX);
-    drawCutLine(context, cutX, canvas.clientHeight);
+    // Kesim çizgisi ve grileştirme ekran koordinatlarında: görünüm (yakınlaştırma / kaydırma) ne olursa
+    // olsun tuvalin tam yüksekliğinde çizilir
+    const sx = worldToScreenX(cutX);
+    if (cutIntersectsBeam(cutX)) grayOutRightOf(context, canvas, sx);
+    const dpr = window.devicePixelRatio || 1;
+    context.save();
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawCutLine(context, sx, canvas.clientHeight, cutX);
+    context.restore();
 }
 
 // drawFreeBodyDiagram() sonunda, SCD'nin kaydırılmış koordinatlarında çağrılır.
@@ -705,7 +714,7 @@ function setCutMode(active) {
 function isNearCutLine(clientX) {
     if (!cutModeActive || !beam) return false;
     const rect = canvas.getBoundingClientRect();
-    return Math.abs(clientX - rect.left - getCutPixelX()) <= CUT_HIT_TOLERANCE_PX;
+    return Math.abs(clientX - rect.left - worldToScreenX(getCutPixelX())) <= CUT_HIT_TOLERANCE_PX;
 }
 
 // Diyagramın x ekseni metre cinsindendir (0 … L); konum eksenden okunur.
@@ -732,7 +741,9 @@ function moveCutToClientX(clientX, sourceCanvas) {
     const offset = sourceCanvas === fbdCanvas ? getFbdOffsetX() : 0;
     const width = sourceCanvas.clientWidth;
     const localX = Math.min(Math.max(clientX - rect.left, 0), width);
-    setCutPixelX(localX + offset);
+    // Model tuvalinde ekran konumu dünya koordinatına çevrilir (yakınlaştırma / kaydırma)
+    if (sourceCanvas === canvas) setCutPixelX(screenToWorld(localX, 0).x);
+    else setCutPixelX(localX + offset);
     refreshCutViews();
 }
 

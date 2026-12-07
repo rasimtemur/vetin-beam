@@ -148,6 +148,7 @@ function selectTool(toolName) {
  */
 function resetApplication() {
     clearModelState();
+    if (typeof resetView === 'function') resetView();
     resetInteractionState();
     lastAnalysis = null;
     calculatedReactions = []; calculatedMomentReaction = 0; calculatedAxialReaction = null;
@@ -184,8 +185,8 @@ function loadModelIntoApp(data) {
     }
     resetApplication();
     setModelState(parsed);
-    // Metre cinsinden (sürüm 2) dosyalar tuvalde ortalanır; eski dosyalar kayıtlı konumunda açılır
-    if (parsed.version >= 2) centerDrawing();
+    // Metre cinsinden (sürüm 2) dosyalar tuvale sığdırılıp ortalanır; eski dosyalar kayıtlı konumunda açılır
+    if (parsed.version >= 2) fitViewToModel(); else resetView();
     commitModelChange();
     clearModelHistory();
     // Açılan model incelenir: yanlışlıkla eleman eklenmesin diye imleç aracı seçilir
@@ -226,7 +227,7 @@ function toggleFullscreen(button) {
     button.setAttribute('title', translations[currentLang][key]);
     button.dataset.i18nTitle = key;
     setTimeout(() => {
-        if (beam) centerDrawing();
+        if (beam) fitViewToModel(); else resetView();
         commitModelChange();
     }, 100);
 }
@@ -314,7 +315,7 @@ function handleSharedClick(event) {
         case 'material-settings-btn': toggleSettingsPopover('material-popover', button); return;
         case 'undo-btn': undoModelChange(); return;
         case 'redo-btn': redoModelChange(); return;
-        case 'center-btn': if (beam) { centerDrawing(); commitModelChange(); } return;
+        case 'center-btn': fitViewToModel(); commitModelChange(); return;   // Ekrana Sığdır ve Ortala
         case 'save-btn': saveModelToFile(); return;
         case 'open-btn': document.getElementById('file-input').click(); return;
         case 'fullscreen-btn': toggleFullscreen(button); return;

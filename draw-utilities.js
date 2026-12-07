@@ -1,18 +1,21 @@
 // common/draw-utilities.js
 
-function drawGrid(context, width, height) {
+// (x0, y0) – (width, height): çizilecek bölge (yakınlaştırılmış model görünümünde görünen dünya
+// bölgesi); çizgiler ızgara katlarına hizalıdır
+function drawGrid(context, width, height, x0 = 0, y0 = 0, lineWidth = 0.5) {
     const gridSize = getGridSize();
     context.beginPath();
     context.strokeStyle = COLORS.GRID;
-    context.lineWidth = 0.5;
+    context.lineWidth = lineWidth;
+    const xs = Math.floor(x0 / gridSize) * gridSize, ys = Math.floor(y0 / gridSize) * gridSize;
 
-    for (let x = 0; x <= width; x += gridSize) {
-        context.moveTo(x, 0);
+    for (let x = xs; x <= width; x += gridSize) {
+        context.moveTo(x, y0);
         context.lineTo(x, height);
     }
 
-    for (let y = 0; y <= height; y += gridSize) {
-        context.moveTo(0, y);
+    for (let y = ys; y <= height; y += gridSize) {
+        context.moveTo(x0, y);
         context.lineTo(width, y);
     }
 

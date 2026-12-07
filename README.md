@@ -114,6 +114,7 @@ The elastic curve computation requires the specification of:
 - **App switcher** — a 3×3 grid button next to the logo opens the other vetin applications
 - **Light / Dark mode** — selectable display theme
 - **Fullscreen mode** — for unobstructed model construction
+- **Zoom and pan** — the structural model can be zoomed with Ctrl + mouse wheel (or a trackpad pinch), the −/+ buttons at the lower right, or a two-finger pinch on touch screens, and panned by dragging with the Space key or the middle mouse button held, by dragging an empty area with the cursor tool, or with two fingers. *Fit to Screen and Center* shows the whole model; the percentage button returns to 100 %, where the free body diagram and the internal force diagrams are aligned with the beam
 - **Configurable grid** — horizontal scale (m), vertical scale (kN), and grid resolution (px)
 - **Contextual guidance** — a dynamic hint panel provides task-specific usage instructions for each selected tool
 
@@ -191,6 +192,7 @@ beam/
 ├── load-dialog.js          # Numeric editing dialog for the beam, supports, hinges and loads
 ├── ui-handler.js           # Rendering of results (FBD, diagrams), tables, theme, modals
 ├── cut-method.js           # Interactive method of sections
+├── canvas-view.js          # Zoom and pan of the structural model (wheel, buttons, Space/middle-button drag, pinch)
 ├── fullscreen-panels.js    # Drawings shown below the model in fullscreen
 │
 ├── draw-structure.js       # Beam and support element rendering

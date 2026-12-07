@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vetin-cache-v64';
+const CACHE_NAME = 'vetin-cache-v65';
 const ASSETS = [
   './',
   './index.html',
@@ -19,6 +19,7 @@ const ASSETS = [
   './solution-steps.js',
   './practice.js',
   './cut-method.js',
+  './canvas-view.js',
   './fullscreen-panels.js',
   './app.js',
   './solver.js',

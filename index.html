@@ -173,6 +173,12 @@
             <button id="center-btn" class="canvas-overlay-btn" data-i18n-title="centerViewTitle"><svg viewBox="0 0 24 24"><path d="M5 15H3v4c0 1.1.9 2 2 2h4v-2H5v-4zM5 5h4V3H5c-1.1 0-2 .9-2 2v4h2V5zm14-2h-4v2h4v4h2V5c0-1.1-.9-2-2-2zm0 16h-4v2h4c1.1 0 2-.9 2-2v-4h-2v4zM12 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg></button>
             <button id="sign-btn" class="canvas-overlay-btn sign-overlay-btn" data-i18n-title="signConventionTitle" aria-label="±">±</button>
             <button id="fullscreen-btn" class="canvas-overlay-btn" data-i18n-title="fullscreenTitle"><svg class="icon-expand" viewBox="0 0 24 24"><path d="M15 3h6v6l-2-2-4 4-2-2 4-4-2-2zM9 21H3v-6l2 2 4-4 2 2-4 4 2 2z"></path></svg><svg class="icon-shrink" viewBox="0 0 24 24" style="display: none;"><path d="m 20 2 M 10 14 L 4 14 L 6 16 L 2 20 L 4 22 L 8 18 L 10 20 L 10 14 M 14 10 L 20 10 L 18 8 L 22 4 L 20 2 L 16 6 L 14 4 L 14 10"></path></svg></button>
+            <!-- Görünüm: yakınlaştırma / uzaklaştırma ve %100 (canvas-view.js) -->
+            <div id="zoom-controls" class="zoom-controls" role="group">
+                <button id="zoom-out-btn" class="canvas-overlay-btn" data-i18n-title="viewZoomOut" aria-label="−"><svg viewBox="0 0 24 24"><path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+                <button id="zoom-level-btn" class="canvas-overlay-btn" data-i18n-title="viewZoomReset">100%</button>
+                <button id="zoom-in-btn" class="canvas-overlay-btn" data-i18n-title="viewZoomIn" aria-label="+"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+            </div>
         </div>
         <!-- İçerik buildInitialHTML() tarafından üretilir -->
         <div id="all-diagrams-container" class="hidden"></div>
@@ -233,6 +239,7 @@
 
 <script src="practice.js" defer></script>
 <script src="cut-method.js" defer></script>
+<script src="canvas-view.js" defer></script>
 <script src="fullscreen-panels.js" defer></script>
 <script src="download.js" defer></script>
 <script src="app.js" defer></script>
