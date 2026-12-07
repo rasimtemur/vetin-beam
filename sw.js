@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vetin-cache-v67';
+const CACHE_NAME = 'vetin-cache-v68';
 const ASSETS = [
   './',
   './index.html',
@@ -48,10 +48,21 @@ const ASSETS = [
 // Install: çekirdek varlıkları önbelleğe al, yeni SW'yi bekletmeden etkinleştir.
 // Dosyalar tarayıcının HTTP önbelleği atlanarak sunucudan alınır (cache: 'reload'); yoksa sunucu
 // önbellek başlığı gönderdiğinde yeni önbellek eski dosyalarla dolabiliyordu.
+// Her dosya ayrı ayrı alınır: sunucuda eksik (404) ya da alınamayan bir dosya kurulumu DURDURMAZ.
+// cache.addAll tek bir hatada tümden başarısız oluyor, yeni sürüm hiç devreye girmiyor ve kullanıcılar
+// eski önbellekteki sürümde kalıyordu. Eksik dosya yalnız uyarı olarak yazılır; çevrimiçiyken kod
+// dosyaları zaten önce ağdan alınır, eksik dosya yalnız çevrimdışı kullanımda bulunamaz.
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(ASSETS.map((url) => new Request(url, { cache: 'reload' }))))
+      .then((cache) => Promise.all(ASSETS.map((url) =>
+        fetch(new Request(url, { cache: 'reload' }))
+          .then((response) => {
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return cache.put(url, response);
+          })
+          .catch((err) => console.warn(`[sw] Önbelleğe alınamadı: ${url} (${err.message})`))
+      )))
       .then(() => self.skipWaiting())
   );
 });
