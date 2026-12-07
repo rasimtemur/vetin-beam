@@ -226,10 +226,11 @@ function toggleFullscreen(button) {
     fullscreenBtn.querySelector('.icon-shrink').style.display = isFullscreen ? 'block' : 'none';
     button.setAttribute('title', translations[currentLang][key]);
     button.dataset.i18nTitle = key;
-    setTimeout(() => {
-        if (beam) fitViewToModel(); else resetView();
-        commitModelChange();
-    }, 100);
+    // Sınıf tuvalin CSS boyutunu hemen değiştirir. Çizim aynı karede, yeni boyutta yapılır (redrawCanvas
+    // boyutu okurken yerleşimi zorlar); gecikmeli çizimde eski bit eşlem kısa süre yeni boyuta gerilip
+    // bozuk görünüyordu. Sonradan oturan boyut değişiklikleri canvas-view.js'teki ResizeObserver'dadır.
+    if (beam) fitViewToModel(); else resetView();
+    commitModelChange();
 }
 
 function togglePanel(button) {

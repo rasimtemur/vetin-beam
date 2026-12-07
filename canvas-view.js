@@ -128,6 +128,19 @@
     // main.js çağırır (canvas o noktada atanmıştır; platform dinleyicilerinden sonra)
     function initializeCanvasView() {
         if (typeof canvas === 'undefined' || !canvas) return;
+        // Tuvalin CSS boyutu değişince (tam ekran, pencere boyutu, tam ekranda alt panellerin seçimi) tarayıcı
+        // eski bit eşlemi yeni boyuta gererek gösterir. ResizeObserver yerleşimden sonra, ekrana basılmadan
+        // önce çalışır: tuval aynı karede yeni boyutunda yeniden çizilir, gerilmiş ara görüntü oluşmaz.
+        // (Çözüm ve diyagramlar eskisi gibi gecikmeli tazelenir: actions.js resize işleyicisi.)
+        if (typeof ResizeObserver === 'function') {
+            let last = { w: canvas.clientWidth, h: canvas.clientHeight };
+            new ResizeObserver(() => {
+                const w = canvas.clientWidth, h = canvas.clientHeight;
+                if (w === last.w && h === last.h) return;
+                last = { w, h };
+                if (w > 0 && h > 0) redrawCanvas();
+            }).observe(canvas);
+        }
         canvas.addEventListener('mouseenter', () => { pointerOver = true; });
         canvas.addEventListener('mouseleave', () => { pointerOver = false; });
         canvas.addEventListener('mousedown', onMouseDown, true);
