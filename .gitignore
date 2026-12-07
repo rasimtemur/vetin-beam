@@ -7,3 +7,10 @@ Evre/
 # İşletim sistemi artıkları
 Thumbs.db
 .DS_Store
+
+# Çözümlü örnek (LaTeX/PDF) özelliği henüz yayında değil; yayına alınınca bu satırları silin
+latex.js
+tex-print.js
+fonts/
+tests/latex.test.js
+.claude/

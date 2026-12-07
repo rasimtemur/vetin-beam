@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vetin-cache-v58';
+const CACHE_NAME = 'vetin-cache-v62';
 const ASSETS = [
   './',
   './index.html',

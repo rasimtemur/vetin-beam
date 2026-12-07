@@ -47,9 +47,15 @@ function readManifestFiles(root) {
 // Çalışma anında istenen (önbelleğe istek anında alınan) ama ASSETS'te olmayan dosyalar
 function readRuntimeFiles(root) {
     const dir = path.join(root, 'models');
-    return fs.readdirSync(dir)
+    const models = fs.readdirSync(dir)
         .filter(f => /^model_\d+\.(json|svg)$/.test(f))
         .map(f => `models/${f}`);
+    // LaTeX çözümlü örneğin yazdırma yazı tipleri (özellik yayında değilse fonts/ klasörü yoktur)
+    const fontDir = path.join(root, 'fonts');
+    const fonts = fs.existsSync(fontDir)
+        ? fs.readdirSync(fontDir).filter(f => /\.(otf|ttf|txt)$/i.test(f)).map(f => `fonts/${f}`)
+        : [];
+    return [...models, ...fonts];
 }
 
 function checkDeploy(root = ROOT) {

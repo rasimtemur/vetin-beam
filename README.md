@@ -218,7 +218,7 @@ beam/
 │   └── OrbitControls.js    #   Three.js orbit camera controls
 │
 ├── tests/
-│   └── run-tests.js        # Unit tests (Node.js): solver, determinacy, practice generator, models, file format, deploy integrity
+│   ├── run-tests.js        # Unit tests (Node.js): solver, determinacy, practice generator, models, file format, deploy integrity
 │
 ├── tools/
 │   ├── build-models-data.js  # Generates models/models-data.js from models/*.json

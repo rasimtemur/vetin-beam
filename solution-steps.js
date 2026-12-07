@@ -143,7 +143,10 @@ function renderStepsSection(el, res) {
         <p>M<sub>max</sub> = ${fmtNum(e.Mmax.value)} kNm (x = ${fmtNum(e.Mmax.x)} m); M<sub>min</sub> = ${fmtNum(e.Mmin.value)} kNm (x = ${fmtNum(e.Mmin.x)} m)</p>`);
 
     html += `<p class="report-actions"><button type="button" class="btn-primary" id="solution-report-btn">${escapeHTMLText(tFormat('reportButton'))}</button></p>`;
+    // LaTeX çözümlü örnek (latex.js): yazdır / Overleaf / kopyala / .tex
+    html += `<div class="latex-actions" id="latex-actions"></div>`;
     el.innerHTML = html;
+    if (window.beamLatex) window.beamLatex.mount(el.querySelector('#latex-actions'));
     el.querySelectorAll('[data-goto-tab]').forEach(b => b.addEventListener('click', () => setLearningTab(b.dataset.gotoTab)));
     const rb = el.querySelector('#solution-report-btn');
     if (rb) rb.addEventListener('click', openSolutionReport);

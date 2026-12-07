@@ -950,7 +950,7 @@ body.dark-mode .calc-warning-box {
 #model-gallery-overlay.hidden { opacity: 0; pointer-events: none; }
 
 .model-gallery-panel {
-    width: min(830px, calc(100vw - 48px));
+    width: min(1060px, calc(100vw - 48px));
     max-height: calc(100vh - 48px);
     display: flex; flex-direction: column;
     background-color: var(--fluent-layer-fill-default);
@@ -976,8 +976,8 @@ body.dark-mode .calc-warning-box {
 }
 .model-gallery-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 19px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
     padding: 19px 30px 26px 30px;
     overflow-y: auto;
     flex: 1;
@@ -1168,7 +1168,10 @@ body.dark-mode .learning-section, body.dark-mode .learning-section h3 { color: v
 .model-card.model-card--example {
     aspect-ratio: auto; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 6px; padding: 10px 12px; text-align: left;
 }
+.model-card-thumb { padding: 0 6%; }   /* önizleme kartın tam genişliğini kaplamasın: biraz küçük çizilir */
 .model-card-thumb svg { width: 100%; height: auto; display: block; }
+@media (max-width: 900px) { .model-gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .model-gallery-grid { grid-template-columns: 1fr; } }
 .model-card-text { display: flex; flex-direction: column; gap: 3px; }
 .model-card-title { font-size: 15px; color: var(--fluent-neutral-foreground-rest); }
 .model-card-objective { font-size: 13px; line-height: 1.4; color: var(--fluent-neutral-foreground-hint); }
@@ -1318,3 +1321,12 @@ body.dark-mode .practice-fb { color: #f5a3a3; }
     .has-gerber-parts #fbd-whole-section .fbd-section-title { padding-bottom: 46px; }
     .has-gerber-parts #fbd-whole-section .cut-controls { top: 44px; left: 10px; right: auto; }
 }
+
+/* LaTeX çözümlü örnek (latex.js): adım adım çözüm sekmesindeki düğme grubu */
+.latex-actions { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--fluent-stroke-color-default); }
+.latex-actions-title { font-weight: 600; margin-bottom: 8px; }
+.latex-actions-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.latex-actions-note { margin-top: 8px; font-size: 12px; color: var(--fluent-neutral-foreground-hint); }
+
+/* ÇÖZÜMLÜ ÖRNEK YAYINDA DEĞİL: menü öğesi gizli. Yayına alırken bu kuralı silin (bkz. .claude/YAYIN-NOTLARI.md) */
+#menu-latex { display: none !important; }
