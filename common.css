@@ -1340,3 +1340,20 @@ body.dark-mode .practice-fb { color: #f5a3a3; }
 #drawingCanvas.view-pan-ready { cursor: grab !important; }
 #drawingCanvas.view-panning { cursor: grabbing !important; }
 body.practice-mode .zoom-controls { display: flex; }
+
+/* Güncelleme bildirimi (app-update.js): ekranın altında ortada */
+.app-update-toast {
+    position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 20000;
+    display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 32px); box-sizing: border-box;
+    padding: 10px 12px 10px 16px; border-radius: 6px; font-size: 14px; line-height: 1.4;
+    background-color: #1c3e68; color: #fff; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+.app-update-text { flex: 1 1 auto; }
+.app-update-btn {
+    flex: 0 0 auto; border: 1px solid rgba(255, 255, 255, 0.5); background: transparent; color: #fff;
+    border-radius: 4px; padding: 5px 12px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
+}
+.app-update-btn:hover { background-color: rgba(255, 255, 255, 0.12); }
+.app-update-btn.primary { background-color: #fff; color: #1c3e68; border-color: #fff; }
+.app-update-btn.primary:hover { background-color: #e8eef6; }
+body.dark-mode .app-update-toast { background-color: #2b3a4f; }

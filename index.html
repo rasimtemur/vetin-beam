@@ -22,24 +22,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-<script>
-  if ('serviceWorker' in navigator) {
-    // Sayfa zaten bir service worker'ın denetimindeyse ve yeni sürüm devreye girerse sayfa bir kez
-    // yenilenir: ilk açılışta eski sürümün dosyalarıyla kalınmaz (ilk ziyarette yenileme yapılmaz).
-    const hadController = !!navigator.serviceWorker.controller;
-    let reloaded = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (!hadController || reloaded) return;
-      reloaded = true;
-      window.location.reload();
-    });
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
-        .then(reg => { console.log('Service Worker registered.'); reg.update(); })
-        .catch(err => console.log('Service Worker registration failed: ', err));
-    });
-  }
-</script>
+<!-- Service worker kaydı ve güncelleme bildirimi (app-update.js) -->
+<script src="app-update.js" defer></script>
 
 <!-- 1. TÜM CSS DOSYALARI STATİK OLARAK YÜKLENİYOR -->
 <link rel="stylesheet" href="common.css">

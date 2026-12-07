@@ -88,3 +88,43 @@
     };
     Object.keys(VIEW_I18N).forEach(lang => { if (translations[lang]) Object.assign(translations[lang], VIEW_I18N[lang]); });
 })();
+
+// Güncelleme bildirimi (app-update.js), 33 dil
+(function () {
+    const UPDATE_I18N = {
+        en: {"updateReadyText": "A new version of the application is ready.", "updateNow": "Update now", "updateLater": "Later", "updateDoneText": "The application has been updated to the latest version.", "updateDoneKept": "Your work has been kept."},
+        tr: {"updateReadyText": "Uygulamanın yeni sürümü hazır.", "updateNow": "Şimdi güncelle", "updateLater": "Sonra", "updateDoneText": "Uygulama en son sürüme güncellendi.", "updateDoneKept": "Çalışmanız korundu."},
+        de: {"updateReadyText": "Eine neue Version der Anwendung ist bereit.", "updateNow": "Jetzt aktualisieren", "updateLater": "Später", "updateDoneText": "Die Anwendung wurde auf die neueste Version aktualisiert.", "updateDoneKept": "Ihre Arbeit wurde beibehalten."},
+        cn: {"updateReadyText": "应用程序的新版本已就绪。", "updateNow": "立即更新", "updateLater": "稍后", "updateDoneText": "应用程序已更新到最新版本。", "updateDoneKept": "您的工作已保留。"},
+        ar: {"updateReadyText": "إصدار جديد من التطبيق جاهز.", "updateNow": "حدّث الآن", "updateLater": "لاحقًا", "updateDoneText": "تم تحديث التطبيق إلى أحدث إصدار.", "updateDoneKept": "تم الاحتفاظ بعملك."},
+        bg: {"updateReadyText": "Нова версия на приложението е готова.", "updateNow": "Обнови сега", "updateLater": "По-късно", "updateDoneText": "Приложението е обновено до най-новата версия.", "updateDoneKept": "Работата ви е запазена."},
+        bn: {"updateReadyText": "অ্যাপ্লিকেশনের নতুন সংস্করণ প্রস্তুত।", "updateNow": "এখনই হালনাগাদ করুন", "updateLater": "পরে", "updateDoneText": "অ্যাপ্লিকেশনটি সর্বশেষ সংস্করণে হালনাগাদ হয়েছে।", "updateDoneKept": "আপনার কাজ সংরক্ষিত আছে।"},
+        dz: {"updateReadyText": "གློག་རིམ་གྱི་ཐོན་རིམ་གསརཔ་ གྲ་སྒྲིག་ཡོད།", "updateNow": "ད་ལྟོ་ར་ དུས་མཐུན་བཟོ།", "updateLater": "ཤུལ་ལས།", "updateDoneText": "གློག་རིམ་འདི་ ཐོན་རིམ་གསར་ཤོས་ལུ་ དུས་མཐུན་བཟོ་ཡི།", "updateDoneKept": "ཁྱོད་ཀྱི་ལཱ་ བཞག་ཡོད།"},
+        el: {"updateReadyText": "Μια νέα έκδοση της εφαρμογής είναι έτοιμη.", "updateNow": "Ενημέρωση τώρα", "updateLater": "Αργότερα", "updateDoneText": "Η εφαρμογή ενημερώθηκε στην τελευταία έκδοση.", "updateDoneKept": "Η εργασία σας διατηρήθηκε."},
+        es: {"updateReadyText": "Hay una nueva versión de la aplicación lista.", "updateNow": "Actualizar ahora", "updateLater": "Más tarde", "updateDoneText": "La aplicación se ha actualizado a la última versión.", "updateDoneKept": "Su trabajo se ha conservado."},
+        fa: {"updateReadyText": "نسخهٔ جدید برنامه آماده است.", "updateNow": "اکنون به‌روز کن", "updateLater": "بعداً", "updateDoneText": "برنامه به آخرین نسخه به‌روز شد.", "updateDoneKept": "کار شما حفظ شد."},
+        fr: {"updateReadyText": "Une nouvelle version de l’application est prête.", "updateNow": "Mettre à jour", "updateLater": "Plus tard", "updateDoneText": "L’application a été mise à jour vers la dernière version.", "updateDoneKept": "Votre travail a été conservé."},
+        he: {"updateReadyText": "גרסה חדשה של היישום מוכנה.", "updateNow": "עדכון עכשיו", "updateLater": "מאוחר יותר", "updateDoneText": "היישום עודכן לגרסה האחרונה.", "updateDoneKept": "העבודה שלך נשמרה."},
+        hi: {"updateReadyText": "एप्लिकेशन का नया संस्करण तैयार है।", "updateNow": "अभी अपडेट करें", "updateLater": "बाद में", "updateDoneText": "एप्लिकेशन को नवीनतम संस्करण में अपडेट कर दिया गया है।", "updateDoneKept": "आपका काम सुरक्षित रखा गया है।"},
+        hy: {"updateReadyText": "Հավելվածի նոր տարբերակը պատրաստ է։", "updateNow": "Թարմացնել հիմա", "updateLater": "Ավելի ուշ", "updateDoneText": "Հավելվածը թարմացվել է վերջին տարբերակին։", "updateDoneKept": "Ձեր աշխատանքը պահպանվել է։"},
+        id: {"updateReadyText": "Versi baru aplikasi sudah siap.", "updateNow": "Perbarui sekarang", "updateLater": "Nanti", "updateDoneText": "Aplikasi telah diperbarui ke versi terbaru.", "updateDoneKept": "Pekerjaan Anda tetap tersimpan."},
+        it: {"updateReadyText": "È pronta una nuova versione dell’applicazione.", "updateNow": "Aggiorna ora", "updateLater": "Più tardi", "updateDoneText": "L’applicazione è stata aggiornata all’ultima versione.", "updateDoneKept": "Il tuo lavoro è stato conservato."},
+        ja: {"updateReadyText": "アプリケーションの新しいバージョンの準備ができました。", "updateNow": "今すぐ更新", "updateLater": "あとで", "updateDoneText": "アプリケーションは最新バージョンに更新されました。", "updateDoneKept": "作業内容は保持されています。"},
+        ka: {"updateReadyText": "აპლიკაციის ახალი ვერსია მზადაა.", "updateNow": "განახლება ახლავე", "updateLater": "მოგვიანებით", "updateDoneText": "აპლიკაცია განახლდა უახლეს ვერსიამდე.", "updateDoneKept": "თქვენი სამუშაო შენახულია."},
+        ko: {"updateReadyText": "애플리케이션의 새 버전이 준비되었습니다.", "updateNow": "지금 업데이트", "updateLater": "나중에", "updateDoneText": "애플리케이션이 최신 버전으로 업데이트되었습니다.", "updateDoneKept": "작업 내용이 유지되었습니다."},
+        ky: {"updateReadyText": "Колдонмонун жаңы версиясы даяр.", "updateNow": "Азыр жаңыртуу", "updateLater": "Кийин", "updateDoneText": "Колдонмо акыркы версияга жаңыртылды.", "updateDoneKept": "Ишиңиз сакталды."},
+        my: {"updateReadyText": "အက်ပ်၏ ဗားရှင်းအသစ် အသင့်ဖြစ်ပါပြီ။", "updateNow": "ယခု အပ်ဒိတ်လုပ်ရန်", "updateLater": "နောက်မှ", "updateDoneText": "အက်ပ်ကို နောက်ဆုံးဗားရှင်းသို့ အပ်ဒိတ်လုပ်ပြီးပါပြီ။", "updateDoneKept": "သင့်အလုပ်ကို ထိန်းသိမ်းထားပါသည်။"},
+        ne: {"updateReadyText": "एप्लिकेसनको नयाँ संस्करण तयार छ।", "updateNow": "अहिले अद्यावधिक गर्नुहोस्", "updateLater": "पछि", "updateDoneText": "एप्लिकेसन नवीनतम संस्करणमा अद्यावधिक भयो।", "updateDoneKept": "तपाईंको काम सुरक्षित राखिएको छ।"},
+        pt: {"updateReadyText": "Está pronta uma nova versão da aplicação.", "updateNow": "Atualizar agora", "updateLater": "Mais tarde", "updateDoneText": "A aplicação foi atualizada para a versão mais recente.", "updateDoneKept": "O seu trabalho foi mantido."},
+        ro: {"updateReadyText": "O versiune nouă a aplicației este gata.", "updateNow": "Actualizează acum", "updateLater": "Mai târziu", "updateDoneText": "Aplicația a fost actualizată la cea mai nouă versiune.", "updateDoneKept": "Lucrul dumneavoastră a fost păstrat."},
+        ru: {"updateReadyText": "Готова новая версия приложения.", "updateNow": "Обновить сейчас", "updateLater": "Позже", "updateDoneText": "Приложение обновлено до последней версии.", "updateDoneKept": "Ваша работа сохранена."},
+        sl: {"updateReadyText": "Nova različica aplikacije je pripravljena.", "updateNow": "Posodobi zdaj", "updateLater": "Pozneje", "updateDoneText": "Aplikacija je posodobljena na najnovejšo različico.", "updateDoneKept": "Vaše delo je ohranjeno."},
+        sq: {"updateReadyText": "Një version i ri i aplikacionit është gati.", "updateNow": "Përditëso tani", "updateLater": "Më vonë", "updateDoneText": "Aplikacioni u përditësua në versionin më të ri.", "updateDoneKept": "Puna juaj u ruajt."},
+        tg: {"updateReadyText": "Версияи нави барнома омода аст.", "updateNow": "Ҳозир навсозӣ кардан", "updateLater": "Баъдтар", "updateDoneText": "Барнома то версияи охирин навсозӣ шуд.", "updateDoneKept": "Кори шумо нигоҳ дошта шуд."},
+        th: {"updateReadyText": "แอปพลิเคชันเวอร์ชันใหม่พร้อมแล้ว", "updateNow": "อัปเดตตอนนี้", "updateLater": "ภายหลัง", "updateDoneText": "อัปเดตแอปพลิเคชันเป็นเวอร์ชันล่าสุดแล้ว", "updateDoneKept": "งานของคุณยังคงอยู่"},
+        tl: {"updateReadyText": "Handa na ang bagong bersyon ng application.", "updateNow": "I-update ngayon", "updateLater": "Mamaya", "updateDoneText": "Na-update na ang application sa pinakabagong bersyon.", "updateDoneKept": "Napanatili ang iyong gawa."},
+        ur: {"updateReadyText": "ایپلیکیشن کا نیا ورژن تیار ہے۔", "updateNow": "ابھی اپ ڈیٹ کریں", "updateLater": "بعد میں", "updateDoneText": "ایپلیکیشن کو تازہ ترین ورژن میں اپ ڈیٹ کر دیا گیا ہے۔", "updateDoneKept": "آپ کا کام محفوظ رکھا گیا ہے۔"},
+        uz: {"updateReadyText": "Ilovaning yangi versiyasi tayyor.", "updateNow": "Hozir yangilash", "updateLater": "Keyinroq", "updateDoneText": "Ilova eng so‘nggi versiyaga yangilandi.", "updateDoneKept": "Ishingiz saqlab qolindi."},
+    };
+    Object.keys(UPDATE_I18N).forEach(lang => { if (translations[lang]) Object.assign(translations[lang], UPDATE_I18N[lang]); });
+})();

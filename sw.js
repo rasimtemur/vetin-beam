@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vetin-cache-v68';
+const CACHE_NAME = 'vetin-cache-v70';
 const ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const ASSETS = [
   './mobile-layout.css',
   './controls-3d.css',
   './main.js',
+  './app-update.js',
   './setup.js',
   './model.js',
   './localization.js',

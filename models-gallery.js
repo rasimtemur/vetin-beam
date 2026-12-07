@@ -297,6 +297,8 @@
         if (dontShow && !force) return;
         // Paylaşılan model/alıştırma bağlantısıyla açılışta galeri gösterilmez
         if (!force && /^#(m|p)=/.test(location.hash || '')) return;
+        // Güncelleme sonrası yenilemede ekrandaki model geri yüklenecek (app-update.js)
+        if (!force && window.__pendingUpdateRestore) return;
         const old = document.getElementById('model-gallery-overlay');
         if (old) old.remove();
 

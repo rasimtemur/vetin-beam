@@ -114,6 +114,7 @@ The elastic curve computation requires the specification of:
 - **App switcher** — a 3×3 grid button next to the logo opens the other vetin applications
 - **Light / Dark mode** — selectable display theme
 - **Fullscreen mode** — for unobstructed model construction
+- **Automatic updates** — when a new version is published, the files are downloaded in the background; an empty page reloads itself and reports the update, otherwise an *Update now* button reloads the page and keeps the model on the canvas
 - **Zoom and pan** — the structural model can be zoomed with Ctrl + mouse wheel (or a trackpad pinch), the −/+ buttons at the lower right, or a two-finger pinch on touch screens, and panned by dragging with the Space key or the middle mouse button held, by dragging an empty area with the cursor tool, or with two fingers. *Fit to Screen and Center* shows the whole model; the percentage button returns to 100 %, where the free body diagram and the internal force diagrams are aligned with the beam
 - **Configurable grid** — horizontal scale (m), vertical scale (kN), and grid resolution (px)
 - **Contextual guidance** — a dynamic hint panel provides task-specific usage instructions for each selected tool
@@ -180,6 +181,7 @@ beam/
 ├── sw.js                   # Service Worker (offline caching)
 │
 ├── main.js                 # Initialisation sequence
+├── app-update.js           # Service worker registration, update checks and update notice
 ├── setup.js                # Global state, colours, Chart.js helpers
 ├── model.js                # Model file format (metres, v2) ↔ runtime state (pixels)
 ├── actions.js              # Shared user actions (desktop + mobile): buttons, load/save, reset
